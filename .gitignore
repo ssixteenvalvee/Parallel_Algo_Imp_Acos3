@@ -1,0 +1,13 @@
+*.cmake
+*.check_cache
+*.yaml
+*.json
+*.txt
+Makefile
+
+!raw_data.txt
+contacts_sorted
+build
+CMakeFiles
+app
+Parallel_Algo_Imp_Acos3

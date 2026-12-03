@@ -37,7 +37,7 @@ public:
             return (!this->q_.empty() || finished); // if q empty -> the consumer-thread will wait
         });
         if (this->q_.empty() && finished) return false;
-        item = std::move(this->q_.front());
+        item = std::move(this->q_.front()); // !!! передаём по ссылке item, перезаписываем. Т.е. если дадим пустую строку, в неё запишется front from q
         /* 
         std::move give inner buffer pointer to item. So we do not copy the string.
         In case if item is int, double etc. it just making a copy.
@@ -52,4 +52,5 @@ public:
         this->cv_empty.notify_all();
         this->cv_full.notify_all(); // it is necessary to notify all conditional_variables to re-check the lambda-condition-functions, so some threads may wake up and continue their work. Or end it.
     }
+
 };
